@@ -1,0 +1,17 @@
+---
+description: SauceDemo Playwright conventions for generated tests
+globs: "**/*.{ts,md}"
+alwaysApply: true
+---
+
+# Playwright conventions
+
+- Locators only in `pages/locators/`. Actions only in `pages/actions/`. Specs import `test` and `expect` from `support/fixtures.ts`.
+- Specs never construct page objects (`new LoginActions`, `new *Locators`). The auth setup file is the exception.
+- No `expect` in locator or action files. No `waitForTimeout`. No `networkidle`. No CSS or XPath selectors.
+- Accessibility locators first (`getByRole`, `getByLabel`). `getByTestId` only when the element has no accessible name. `testIdAttribute` is `data-test`.
+- Test data comes from `support/factories.ts`. Do not hardcode usernames, passwords, product names, or buyer fields in specs.
+- One-line action methods are not allowed. A single click belongs on the named locator in the spec. Multi-step flows belong in actions.
+- Wrap each chunk in `test.step`. Put `@smoke` in the title when the test is part of the smoke set.
+- Login coverage goes in `tests/login.spec.ts` (guest project). Everything else assumes the standard-user `storageState`.
+- After edits, run `npm run typecheck`, `npm run lint`, the affected spec, and `npm run gavel`.
