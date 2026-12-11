@@ -1,0 +1,8 @@
+{
+  "failThreshold": "warning",
+  "factoryPaths": ["support/factories.ts"],
+  "criticalAreas": ["login", "checkout"],
+  "criticalTags": ["no-di", "expect-in-action", "manual-wait", "selector-leak"],
+  "allowlist": [],
+  "excludePaths": []
+}
