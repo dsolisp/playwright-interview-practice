@@ -1,0 +1,29 @@
+{
+  "name": "saucedemo-playwright",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Small Playwright + TypeScript starter for SauceDemo interview practice.",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:smoke": "playwright test --grep @smoke",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report",
+    "gavel": "gavel self-check",
+    "gavel:audit": "gavel audit"
+  },
+  "devDependencies": {
+    "@dsolisp/gavel": "0.13.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "^22.19.1",
+    "eslint": "^10.0.1",
+    "eslint-plugin-playwright": "^2.12.2",
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}
